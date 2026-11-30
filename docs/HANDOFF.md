@@ -282,7 +282,7 @@ What was done:
   status page (CONNECTED, this computer's name, device folder, free space, current activity, connect time). Drawn through the raw
   REPL with `display.get_ctx()`/`display.end_frame(ctx)` (RAM only), by a `JobRunner.hook` that runs on the worker thread around
   every non-quiet job and by `folder_changed`. Preferences > "Show a status screen on the badge..." (`general.badge_screen`, on
-  by default). Verified on the real Tildagon (idle and busy pages, screenshots with `badge-screengrab/grab.py`); confirmed
+  by default). Verified on the real Tildagon (idle and busy pages, screenshots with `tildagon-badge-screengrab/grab.py`); confirmed
   OK by the owner during real use (2026-10-30). Boards without the display API are detected on the first draw and skipped.
 - **Adaptive upload mode** (`transport.py`): raw-paste's 128-byte window makes it slower than plain sending on the Tildagon,
   so the first big sends are timed in each mode and plain is kept if 1.25x faster (about 1.6x on uploads, measured with
@@ -379,7 +379,7 @@ Things that behave differently on the Pi than in the sandbox:
   then merge Dependabot #2), screenshots in the README, GUI smoke tests in CI (needs a display: weston or xvfb).
 
 ## The user and how they work
-- Owner: Corteil (GitHub), builds EMF Camp badge hardware (see their repos `rp2350-hdmi-hexpansion`,
+- Owner: Corteil (GitHub), builds EMF Camp badge hardware (see their repos `tildagon-HDMI-hextension`,
   `tildagon-hdmi-manager`, which are separate and were not changed). Prefers Python / MicroPython / CircuitPython.
 - Workflow pattern: asks for a feature -> you build and push to the feature branch -> they say "merge it into main"
   -> then "check if the CI passed". Keep replies short and honest about what was and was not verified.

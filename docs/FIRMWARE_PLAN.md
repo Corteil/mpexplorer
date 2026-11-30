@@ -7,7 +7,7 @@ firmware, then connect to it.
 - Boards: any board micropython.org builds for that the app can flash safely, see "Other boards" below; plus the Tildagon (2024/2026) and 2022 badge (TiDAL), which are not on that site.
 - A dialog, Tools > Install firmware..., which works with no board connected.
 - First version: only boards already in their bootloader. The dialog tells the owner how to get them there.
-- Not in scope: building firmware, SWD flashing (`swd_hexpansion` does that).
+- Not in scope: building firmware, SWD flashing (`tildagon-SWD-Probe` does that).
 - This is a deliberate, user-started exception to the "nothing is installed on the target" rule: update `CLAUDE.md` when it merges.
 
 ## How each board is flashed
@@ -58,7 +58,7 @@ GUI-free `mpexplorer/firmware.py`, tested without hardware:
 - `fetch()`: download to `~/.cache/mpexplorer/firmware/`, to a temporary name then rename; show the SHA-256. The page publishes no checksums, so
   this records what was installed and does not prove the download: use HTTPS, and `check_image` must read the whole file.
 - `check_image(board, path)`: refuse before writing. UF2 family must match, every block valid and the block count complete. RP2040 is `E48BFF56`. The Pico 2 v1.29.0
-  UF2 (checked 2026-10-31) is one `E48BFF57` block at 0x10FFFF00 (ignore it, as `swd_hexpansion` does) then 1291 `E48BFF59` (Arm) blocks; the RISC-V build
+  UF2 (checked 2026-10-31) is one `E48BFF57` block at 0x10FFFF00 (ignore it, as `tildagon-SWD-Probe` does) then 1291 `E48BFF59` (Arm) blocks; the RISC-V build
   uses `E48BFF5A`. ESP image must start `E9`, be flash size 8 MB, and fit the flash.
 - `install()`: writes with progress and cancel; on ESP, `python -m esptool` as a subprocess. Add `esptool` as an optional `[firmware]`
   extra, and have the dialog say how to install it if missing. Pin the major version: its command names changed between 4 and 5.
