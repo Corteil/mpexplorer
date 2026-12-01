@@ -49,7 +49,7 @@ jobs:
           touch mpexplorer/portable.txt.example
           zip -qr mpexplorer-windows.zip mpexplorer
           du -sh mpexplorer mpexplorer-windows.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: mpexplorer-windows
           path: dist/mpexplorer-windows.zip
