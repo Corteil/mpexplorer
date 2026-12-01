@@ -26,7 +26,7 @@ jobs:
       - run: pip install -e '.[dev]' build twine
       - run: ruff check . && pytest -q
       - run: python -m build && twine check dist/*
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: mpexplorer-windows
           path: windows
